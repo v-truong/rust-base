@@ -1,0 +1,14 @@
+use sqlx::mysql::MySqlPoolOptions;
+use std::env;
+
+pub async fn create_pool() -> anyhow::Result<sqlx::MySqlPool> {
+    let database_url = env::var("DATABASE_URL")
+        .expect("DATABASE_URL must be set in .env");
+
+    let pool = MySqlPoolOptions::new()
+        .max_connections(5)
+        .connect(&database_url)
+        .await?;
+
+    Ok(pool)
+}
